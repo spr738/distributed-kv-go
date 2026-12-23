@@ -1,0 +1,27 @@
+services:
+  n1:
+    build: .
+    environment: &cluster
+      NODE_ID: n1
+      PEERS: n1=http://n1:8080,n2=http://n2:8080,n3=http://n3:8080
+      DATA_PATH: /data/node.wal
+    ports: ["8091:8080"]
+    volumes: ["n1data:/data"]
+  n2:
+    build: .
+    environment:
+      <<: *cluster
+      NODE_ID: n2
+    ports: ["8092:8080"]
+    volumes: ["n2data:/data"]
+  n3:
+    build: .
+    environment:
+      <<: *cluster
+      NODE_ID: n3
+    ports: ["8093:8080"]
+    volumes: ["n3data:/data"]
+volumes:
+  n1data:
+  n2data:
+  n3data:
